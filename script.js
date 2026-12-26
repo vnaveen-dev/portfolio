@@ -1,76 +1,133 @@
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth' });
-        }
-    });
-});
+// =========================================
+// MOBILE NAVIGATION
+// =========================================
 
-// Add animation on scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
+const menuToggle = document.querySelector(".menu-toggle");
+const navMenu = document.querySelector(".nav-menu");
+const navLinks = document.querySelectorAll(".nav-link");
 
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
+function closeMenu() {
+    if (!menuToggle || !navMenu) return;
 
-// Observe project cards and skill cards
-document.querySelectorAll('.project-card, .skill-card').forEach(el => {
-    observer.observe(el);
-});
+    menuToggle.classList.remove("is-open");
+    navMenu.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+}
 
-// Nav link active state based on scroll
-window.addEventListener('scroll', () => {
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (scrollY >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+        menuToggle.classList.toggle("is-open", !isOpen);
+        navMenu.classList.toggle("is-open", !isOpen);
+        document.body.classList.toggle("menu-open", !isOpen);
+
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Open navigation menu" : "Close navigation menu"
+        );
     });
 
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.style.color = 'var(--primary-color)';
-        } else {
-            link.style.color = 'var(--text-light)';
-        }
+    navLinks.forEach((link) => {
+        link.addEventListener("click", closeMenu);
     });
-});
 
-// Parallax effect for stars
-window.addEventListener('scroll', () => {
-    const stars = document.querySelector('.stars');
-    if (stars) {
-        stars.style.transform = `translateY(${window.scrollY * 0.5}px)`;
-    }
-});
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+    });
 
-// Navbar background enhancement on scroll
-window.addEventListener('scroll', function() {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(10, 14, 39, 0.98)';
-        navbar.style.boxShadow = '0 8px 32px rgba(0, 212, 255, 0.2)';
-    } else {
-        navbar.style.background = 'rgba(10, 14, 39, 0.95)';
-        navbar.style.boxShadow = '0 8px 32px rgba(0, 212, 255, 0.1)';
-    }
-});
+    // If the screen becomes desktop-sized while the menu is open, reset it.
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 700) closeMenu();
+    });
+}
 
-console.log('🚀 Portfolio loaded successfully!');
+// =========================================
+// NAVBAR SCROLL EFFECT
+// =========================================
+
+const navbar = document.querySelector(".navbar");
+
+function updateNavbar() {
+    if (!navbar) return;
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+}
+
+window.addEventListener("scroll", updateNavbar, { passive: true });
+updateNavbar();
+
+// =========================================
+// ACTIVE NAVIGATION LINK
+// =========================================
+
+const pageSections = document.querySelectorAll("main section[id]");
+
+if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+
+                const currentId = entry.target.id;
+
+                navLinks.forEach((link) => {
+                    const isActive = link.getAttribute("href") === `#${currentId}`;
+                    link.classList.toggle("active", isActive);
+                });
+            });
+        },
+        {
+            rootMargin: "-35% 0px -55% 0px",
+            threshold: 0
+        }
+    );
+
+    pageSections.forEach((section) => sectionObserver.observe(section));
+}
+
+// =========================================
+// SCROLL REVEAL ANIMATIONS
+// =========================================
+
+const revealElements = document.querySelectorAll(
+    ".project-card, .cert-category, .stat, .skill-group, .about-text, .about-image, .contact-info, .contact-form-placeholder"
+);
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    revealElements.forEach((element) => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+    });
+} else {
+    revealElements.forEach((element) => element.classList.add("visible"));
+}
+
+// =========================================
+// FOOTER YEAR
+// =========================================
+
+const yearElement = document.querySelector("#current-year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+console.log("Portfolio loaded successfully.");
