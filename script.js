@@ -1,3 +1,29 @@
+const navbar = document.querySelector('.navbar');
+const navToggle = document.querySelector('.nav-toggle');
+
+function setMenuOpen(isOpen) {
+    navbar.classList.toggle('menu-open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+}
+
+navToggle.addEventListener('click', () => {
+    setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        navToggle.focus();
+    }
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        setMenuOpen(false);
+    }
+});
+
 // Smooth scroll for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -5,7 +31,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const targetId = this.getAttribute('href');
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth' });
+            targetElement.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+            if (this.classList.contains('nav-link')) {
+                setMenuOpen(false);
+            }
         }
     });
 });
@@ -26,7 +57,7 @@ const observer = new IntersectionObserver(function(entries) {
 }, observerOptions);
 
 // Observe project cards and skill cards
-document.querySelectorAll('.project-card, .skill-card').forEach(el => {
+document.querySelectorAll('.project-card, .skill-category').forEach(el => {
     observer.observe(el);
 });
 
@@ -63,7 +94,6 @@ window.addEventListener('scroll', () => {
 
 // Navbar background enhancement on scroll
 window.addEventListener('scroll', function() {
-    const navbar = document.querySelector('.navbar');
     if (window.scrollY > 50) {
         navbar.style.background = 'rgba(10, 14, 39, 0.98)';
         navbar.style.boxShadow = '0 8px 32px rgba(0, 212, 255, 0.2)';

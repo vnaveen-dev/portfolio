@@ -11,7 +11,12 @@
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand"><h1>NV</h1></div>
-            <ul class="nav-menu">
+            <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="nav-menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -97,7 +102,7 @@
             <div class="certificate-video-section">
                 <h3>🎬 Certificate Showcase Video</h3>
                 <div class="video-container">
-                    <video width="100%" height="auto" controls style="border-radius: 15px; border: 2px solid rgba(0, 212, 255, 0.3);">
+                    <video controls aria-label="Certificate showcase video">
                         <source src="certificate-compressed.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -208,41 +213,55 @@
         <div class="container">
             <h2 class="section-title">Skills & Technologies</h2>
             <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-html5"></i></div>
-                    <h3>HTML</h3>
-                    <p>Semantic markup & structure</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
-                    <h3>CSS</h3>
-                    <p>Responsive & modern styling</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-js-square"></i></div>
-                    <h3>JavaScript</h3>
-                    <p>Interactivity & dynamic content</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-python"></i></div>
-                    <h3>Python</h3>
-                    <p>Scripting & automation</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-code"></i></div>
-                    <h3>C/C++</h3>
-                    <p>System programming</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-react"></i></div>
-                    <h3>React.js</h3>
-                    <p>Building interactive user interfaces</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><svg role="img" aria-label="MongoDB" width="1em" height="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></svg></div>
-                    <h3>MongoDB</h3>
-                    <p>NoSQL database management</p>
-                </div>
+                <section class="skill-category" aria-labelledby="programming-languages-title">
+                    <h3 class="skill-category-title" id="programming-languages-title">Programming Languages</h3>
+                    <div class="technology-list">
+                        <span class="technology-chip"><i class="fas fa-code" aria-hidden="true"></i><span>C</span></span>
+                        <span class="technology-chip"><i class="fas fa-code" aria-hidden="true"></i><span>C++</span></span>
+                        <span class="technology-chip"><i class="fab fa-python" aria-hidden="true"></i><span>Python</span></span>
+                        <span class="technology-chip">
+                            <i class="fab fa-js-square" aria-hidden="true"></i>
+                            <span>JavaScript</span>
+                            <small class="technology-badge">Frontend</small>
+                        </span>
+                    </div>
+                </section>
+
+                <section class="skill-category" aria-labelledby="web-development-title">
+                    <h3 class="skill-category-title" id="web-development-title">Web Development</h3>
+                    <div class="skill-subcategories">
+                        <div class="skill-subcategory">
+                            <h4>Frontend Development</h4>
+                            <div class="technology-list">
+                                <span class="technology-chip"><i class="fab fa-html5" aria-hidden="true"></i><span>HTML</span></span>
+                                <span class="technology-chip"><i class="fab fa-css3-alt" aria-hidden="true"></i><span>CSS</span></span>
+                                <span class="technology-chip"><i class="fab fa-bootstrap" aria-hidden="true"></i><span>Bootstrap</span></span>
+                                <span class="technology-chip"><i class="fab fa-react" aria-hidden="true"></i><span>React.js</span></span>
+                            </div>
+                        </div>
+                        <div class="skill-subcategory">
+                            <h4>Databases</h4>
+                            <div class="technology-list">
+                                <span class="technology-chip">
+                                    <svg class="technology-svg" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></svg>
+                                    <span>MongoDB</span>
+                                </span>
+                                <span class="technology-chip"><i class="fas fa-database" aria-hidden="true"></i><span>MySQL</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="skill-category" aria-labelledby="app-development-title">
+                    <h3 class="skill-category-title" id="app-development-title">App Development</h3>
+                    <div class="technology-list">
+                        <span class="technology-chip">
+                            <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+                            <span>Flutter</span>
+                            <small class="technology-badge">Familiar / Basics</small>
+                        </span>
+                    </div>
+                </section>
             </div>
         </div>
     </section>
