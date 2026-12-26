@@ -3,15 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAVEEN V - Portfolio</title>
+    <meta name="description" content="Naveen V's personal portfolio showcasing projects, skills, certifications and contact information.">
+    <title>NAVEEN V | Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand"><h1>NV</h1></div>
-            <ul class="nav-menu">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container navbar-inner">
+            <a class="nav-brand" href="#home" aria-label="Naveen V home">NV</a>
+
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu"
+                    aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -22,256 +31,251 @@
         </div>
     </nav>
 
-    <section id="home" class="hero">
-        <div class="stars"></div>
-        <div class="hero-content">
-            <div class="animated-text">
+    <main>
+        <section id="home" class="hero">
+            <div class="stars" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="hero-eyebrow">WELCOME TO MY PORTFOLIO</p>
                 <h1>NAVEEN V</h1>
-            </div>
-            <p class="subtitle">Creative Developer & Tech Enthusiast</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-            </div>
-        </div>
-        <div class="scroll-indicator"><span>Scroll to explore</span></div>
-    </section>
-
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="quote">"In the world no one will help you until you take your first step"</p>
-                    <p class="bio">I'm a passionate developer and tech enthusiast on a journey to create meaningful solutions through code. I believe in continuous learning, innovation, and pushing the boundaries of technology.</p>
-                    <div class="ielts-badge">
-                        <i class="fas fa-certificate"></i>
-                        <span>IELTS Band Score: <strong>6.5</strong></span>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="profile-placeholder"><i class="fas fa-user"></i></div>
+                <p class="subtitle">Creative Developer &amp; Tech Enthusiast</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
                 </div>
             </div>
-        </div>
-    </section>
+            <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+                <span>Scroll to explore</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </a>
+        </section>
 
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://via.placeholder.com/400x300?text=IELTS+Prep" alt="IELTS Preparation Blog">
+        <section id="about" class="about section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p class="quote">"In the world no one will help you until you take your first step."</p>
+                        <p class="bio">
+                            I'm a passionate developer and tech enthusiast on a journey to create
+                            meaningful solutions through code. I believe in continuous learning,
+                            innovation, and pushing the boundaries of technology.
+                        </p>
+                        <div class="ielts-badge">
+                            <i class="fas fa-certificate" aria-hidden="true"></i>
+                            <span>IELTS Band Score: <strong>6.5</strong></span>
+                        </div>
                     </div>
-                    <div class="project-content">
-                        <h3>IELTS Preparation Blog</h3>
-                        <p>A comprehensive resource for IELTS exam preparation with tips, strategies, and practice materials.</p>
-                        <div class="project-tags"><span>Blog</span><span>Education</span></div>
-                        <a href="https://ieltsprepstudent.blogspot.com/" target="_blank" class="project-link">Visit Project <i class="fas fa-arrow-right"></i></a>
+                    <div class="about-image">
+                        <div class="profile-placeholder" aria-label="Profile image placeholder">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="certifications" class="certifications">
-        <div class="container">
-            <h2 class="section-title">Certifications & Achievements</h2>
-
-            <div class="cert-stats">
-                <div class="stat">
-                    <h3>15+</h3>
-                    <p>Certificates</p>
-                </div>
-                <div class="stat">
-                    <h3>10+</h3>
-                    <p>Learning Platforms</p>
-                </div>
-                <div class="stat">
-                    <h3>6.5</h3>
-                    <p>IELTS Band</p>
-                </div>
-            </div>
-
-            <div class="certificate-video-section">
-                <h3>🎬 Certificate Showcase Video</h3>
-                <div class="video-container">
-                    <video width="100%" height="auto" controls style="border-radius: 15px; border: 2px solid rgba(0, 212, 255, 0.3);">
-                        <source src="certificate-compressed.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
+        <section id="projects" class="projects section">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/800x450?text=IELTS+Prep"
+                                 alt="IELTS preparation blog preview" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <h3>IELTS Preparation Blog</h3>
+                            <p>A resource for IELTS exam preparation with tips, strategies, and practice materials.</p>
+                            <div class="project-tags">
+                                <span>Blog</span><span>Education</span>
+                            </div>
+                            <a href="https://ieltsprepstudent.blogspot.com/" target="_blank"
+                               rel="noopener noreferrer" class="project-link">
+                                Visit Project <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <div class="certifications-grid">
-                <div class="cert-category">
-                    <h4><i class="fab fa-coursera"></i> Coursera</h4>
-                    <div class="cert-items">
-                        <a href="COURSERA-python.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Python</span>
-                            <i class="fas fa-download"></i>
-                        </a>
-                        <a href="Coursera%20-bussiness%20analysys.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Business Analysis</span>
-                            <i class="fas fa-download"></i>
-                        </a>
+        <section id="certifications" class="certifications section">
+            <div class="container">
+                <h2 class="section-title">Certifications &amp; Achievements</h2>
+
+                <div class="cert-stats">
+                    <div class="stat"><h3>15+</h3><p>Certificates</p></div>
+                    <div class="stat"><h3>10+</h3><p>Learning Platforms</p></div>
+                    <div class="stat"><h3>6.5</h3><p>IELTS Band</p></div>
+                </div>
+
+                <div class="certificate-video-section">
+                    <h3>Certificate Showcase Video</h3>
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="certificate-compressed.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
                     </div>
                 </div>
 
-                <div class="cert-category">
-                    <h4><i class="fas fa-graduation-cap"></i> Edureka</h4>
-                    <div class="cert-items">
-                        <a href="Edureka%20-%20Internship%20Certificate.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Internship Certificate</span>
-                            <i class="fas fa-download"></i>
-                        </a>
+                <div class="certifications-grid">
+                    <div class="cert-category">
+                        <h4><i class="fab fa-coursera" aria-hidden="true"></i> Coursera</h4>
+                        <div class="cert-items">
+                            <a href="COURSERA-python.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Python</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                            <a href="Coursera%20-bussiness%20analysys.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Business Analysis</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="cert-category">
-                    <h4><i class="fas fa-shield-alt"></i> Cybrary</h4>
-                    <div class="cert-items">
-                        <a href="cybrary-cert-cloud-computing.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Cloud Computing</span>
-                            <i class="fas fa-download"></i>
-                        </a>
-                        <a href="cybrary-cert-python.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Python</span>
-                            <i class="fas fa-download"></i>
-                        </a>
-                        <a href="cybrary-ethical-hacking.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Ethical Hacking</span>
-                            <i class="fas fa-download"></i>
-                        </a>
+                    <div class="cert-category">
+                        <h4><i class="fas fa-graduation-cap" aria-hidden="true"></i> Edureka</h4>
+                        <div class="cert-items">
+                            <a href="Edureka%20-%20Internship%20Certificate.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Internship Certificate</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="cert-category">
-                    <h4><i class="fas fa-comments"></i> Professional Skills</h4>
-                    <div class="cert-items">
-                        <a href="NAVEEN%20_V%20EFFECTIVE%20COMMU.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Effective Communication</span>
-                            <i class="fas fa-download"></i>
-                        </a>
-                        <a href="NAVEEN_V_EMAil%20eliquot.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Email Etiquette</span>
-                            <i class="fas fa-download"></i>
-                        </a>
+                    <div class="cert-category">
+                        <h4><i class="fas fa-shield-alt" aria-hidden="true"></i> Cybrary</h4>
+                        <div class="cert-items">
+                            <a href="cybrary-cert-cloud-computing.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Cloud Computing</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                            <a href="cybrary-cert-python.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Python</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                            <a href="cybrary-ethical-hacking.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Ethical Hacking</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="cert-category">
-                    <h4><i class="fab fa-google"></i> Digital Marketing</h4>
-                    <div class="cert-items">
-                        <a href="google%20ads.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Google Ads</span>
-                            <i class="fas fa-download"></i>
-                        </a>
+                    <div class="cert-category">
+                        <h4><i class="fas fa-comments" aria-hidden="true"></i> Professional Skills</h4>
+                        <div class="cert-items">
+                            <a href="NAVEEN%20_V%20EFFECTIVE%20COMMU.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Effective Communication</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                            <a href="NAVEEN_V_EMAil%20eliquot.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Email Etiquette</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="cert-category">
-                    <h4><i class="fas fa-film"></i> Creative Media</h4>
-                    <div class="cert-items">
-                        <a href="cer-vid%20edit.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Video Editing</span>
-                            <i class="fas fa-download"></i>
-                        </a>
-                        <a href="cer-blog.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Blogging</span>
-                            <i class="fas fa-download"></i>
-                        </a>
-                        <a href="website.pdf" target="_blank" class="cert-item">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>Website Development</span>
-                            <i class="fas fa-download"></i>
-                        </a>
+                    <div class="cert-category">
+                        <h4><i class="fab fa-google" aria-hidden="true"></i> Digital Marketing</h4>
+                        <div class="cert-items">
+                            <a href="google%20ads.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Google Ads</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="cert-category">
+                        <h4><i class="fas fa-film" aria-hidden="true"></i> Creative Media</h4>
+                        <div class="cert-items">
+                            <a href="cer-vid%20edit.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Video Editing</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                            <a href="cer-blog.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Blogging</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                            <a href="website.pdf" target="_blank" rel="noopener noreferrer" class="cert-item">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Website Development</span><i class="fas fa-download cert-download" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Technologies</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-html5"></i></div>
-                    <h3>HTML</h3>
-                    <p>Semantic markup & structure</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
-                    <h3>CSS</h3>
-                    <p>Responsive & modern styling</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-js-square"></i></div>
-                    <h3>JavaScript</h3>
-                    <p>Interactivity & dynamic content</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-python"></i></div>
-                    <h3>Python</h3>
-                    <p>Scripting & automation</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-code"></i></div>
-                    <h3>C/C++</h3>
-                    <p>System programming</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-react"></i></div>
-                    <h3>React.js</h3>
-                    <p>Building interactive user interfaces</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><svg role="img" aria-label="MongoDB" width="1em" height="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></svg></div>
-                    <h3>MongoDB</h3>
-                    <p>NoSQL database management</p>
+        <section id="skills" class="skills section">
+            <div class="container">
+                <h2 class="section-title">Skills &amp; Technologies</h2>
+                <p class="section-intro">Technologies and tools I have been learning and working with.</p>
+
+                <div class="skill-groups">
+                    <article class="skill-group">
+                        <div class="skill-group-heading">
+                            <span class="skill-group-number">01</span>
+                            <div><h3>Programming Languages</h3><p>Core programming foundations</p></div>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item"><i class="devicon-c-plain colored" aria-hidden="true"></i><span>C</span></div>
+                            <div class="skill-item"><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i><span>C++</span></div>
+                            <div class="skill-item"><i class="devicon-python-plain colored" aria-hidden="true"></i><span>Python</span></div>
+                        </div>
+                    </article>
+
+                    <article class="skill-group">
+                        <div class="skill-group-heading">
+                            <span class="skill-group-number">02</span>
+                            <div><h3>Web Development</h3><p>Frontend technologies and libraries</p></div>
+                        </div>
+                        <div class="skill-subgroup">
+                            <h4>Frontend</h4>
+                            <div class="skill-items">
+                                <div class="skill-item"><i class="devicon-html5-plain colored" aria-hidden="true"></i><span>HTML</span></div>
+                                <div class="skill-item"><i class="devicon-css3-plain colored" aria-hidden="true"></i><span>CSS</span></div>
+                                <div class="skill-item"><i class="devicon-javascript-plain colored" aria-hidden="true"></i><span>JavaScript</span></div>
+                                <div class="skill-item"><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i><span>Bootstrap</span></div>
+                                <div class="skill-item"><i class="devicon-react-original colored" aria-hidden="true"></i><span>React</span></div>
+                            </div>
+                        </div>
+                        <div class="skill-subgroup">
+                            <h4>Databases</h4>
+                            <div class="skill-items">
+                                <div class="skill-item"><i class="devicon-mongodb-plain colored" aria-hidden="true"></i><span>MongoDB</span></div>
+                                <div class="skill-item"><i class="devicon-mysql-plain colored" aria-hidden="true"></i><span>MySQL</span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="skill-group">
+                        <div class="skill-group-heading">
+                            <span class="skill-group-number">03</span>
+                            <div><h3>App Development</h3><p>Exploring mobile application development</p></div>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item"><i class="devicon-flutter-plain colored" aria-hidden="true"></i><span>Flutter</span><small>Beginner</small></div>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's connect!</h3>
-                    <p>Feel free to reach out through any of the platforms below. I'm always open to new opportunities and collaborations.</p>
-                    <div class="social-links">
-                        <a href="https://www.instagram.com/vnaveen04102008/" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/profile.php?id=61589723092370" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="https://x.com/naveenV2328634" target="_blank" class="social-icon twitter-icon" title="Twitter/X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.514l-5.106-6.675L2.306 21.75H-.012l7.644-8.746L.424 2.25h6.679l4.882 6.479L18.244 2.25zM17.2 19.5h1.634L6.867 4.1H5.228L17.2 19.5z"/></svg></a>
-                        <a href="https://www.linkedin.com/in/naveen-v-708771411" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <section id="contact" class="contact section">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Let's connect!</h3>
+                        <p>Feel free to reach out through any of the platforms below. I'm always open to new opportunities and collaborations.</p>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/vnaveen04102008/" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/profile.php?id=61589723092370" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://x.com/naveenV2328634" target="_blank" rel="noopener noreferrer" class="social-icon" title="Twitter/X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://www.linkedin.com/in/naveen-v-708771411" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form-placeholder">
+                        <p class="placeholder-text"><i class="fas fa-envelope" aria-hidden="true"></i> Contact form coming soon</p>
                     </div>
                 </div>
-                <div class="contact-form-placeholder">
-                    <p class="placeholder-text">📧 Contact form coming soon</p>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 NAVEEN V. All rights reserved.</p>
-            <p>Designed with <span class="heart">❤️</span> and futuristic vision</p>
+            <p>&copy; <span id="current-year">2026</span> NAVEEN V. All rights reserved.</p>
+            <p>Designed with <span class="heart">♥</span> and futuristic vision</p>
         </div>
     </footer>
 
