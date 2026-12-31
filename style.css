@@ -732,6 +732,12 @@ a {
     transition: transform var(--transition), box-shadow var(--transition);
 }
 
+.social-icon svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
 .social-icon:hover {
     transform: translateY(-5px);
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
