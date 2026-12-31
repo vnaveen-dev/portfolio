@@ -735,7 +735,7 @@ a {
 .social-icon svg {
     width: 1em;
     height: 1em;
-    fill: currentColor;
+    fill: var(--dark-bg);
 }
 
 .social-icon:hover {
